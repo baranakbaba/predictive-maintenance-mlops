@@ -48,7 +48,16 @@ def girdiyi_hazirla(girdi: MakineVerisi) -> pd.DataFrame:
     veri["type"] = TYPE_KODLARI[veri["type"]]
     veri["power_w"] = veri["torque"] * veri["rotational_speed"] * 2 * math.pi / 60
     veri["temp_diff_k"] = veri["process_temperature"] - veri["air_temperature"]
-    return pd.DataFrame([veri])[durum["kolonlar"]]
+    df = pd.DataFrame([veri]).rename(
+        columns={
+            "air_temperature": "air_temp_k",
+            "process_temperature": "process_temp_k",
+            "rotational_speed": "rotational_speed_rpm",
+            "torque": "torque_nm",
+            "tool_wear": "tool_wear_min",
+        }
+    )
+    return df[durum["kolonlar"]]
 
 
 @app.get("/health")
